@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KingdomOfIsrion — сайт прогресса разработки</title>
+<style>
+:root{
+  --bg:#f4f5f8; --panel:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e4e7ec;
+  --accent:#4f46e5; --accent-soft:#eef2ff; --code-bg:#0f172a; --code-ink:#e2e8f0;
+  --ok:#047857; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1020; --panel:#141b2d; --ink:#e7eaf0; --muted:#98a2b3; --line:#263149;
+    --accent:#8b8cf7; --accent-soft:#1b2340; --code-bg:#070b16; --code-ink:#d8dee9;
+    --ok:#34d399; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 72px}
+header.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px}
+header.card h1{margin:0 0 4px;font-size:24px;letter-spacing:-.01em}
+header.card .sub{color:var(--muted);font-size:13px;word-break:break-all}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--accent-soft);color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:3px 11px;font-size:12.5px}
+.chip b{font-weight:600;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}
+.toc{position:sticky;top:18px;background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.toc-t{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:4px 0;font-size:13px;line-height:1.45}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.toc a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.toc li.toc-sec{margin:6px 0 6px 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.toc li.toc-sec a{font-weight:600}
+.state{background:var(--accent-soft);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:12px;padding:14px 18px;margin-bottom:18px}
+.state h2{margin:0 0 6px;font-size:15px}
+.state p{margin:0 0 4px}
+.state p:last-child{margin-bottom:0}
+.state strong{color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:18px 22px;margin-bottom:16px;box-shadow:var(--shadow);scroll-margin-top:16px}
+.card h2{margin:0 0 8px;font-size:16px}
+.card h3{margin:14px 0 6px;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.card p,.card li{margin:6px 0}
+.card table td:nth-child(2){white-space:nowrap}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:18px 22px 8px;margin-bottom:16px;box-shadow:var(--shadow);scroll-margin-top:16px}
+.task-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.task-n{flex:0 0 auto;min-width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.task-h h2{margin:0;font-size:18px;letter-spacing:-.01em}
+.task-b h3{margin:18px 0 6px;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.task-b p,.task-b li{margin:6px 0}
+ul.lst,ol.lst{margin:6px 0;padding-left:22px}
+ul.lst ul,ol.lst ul,ul.lst ol,ol.lst ol{margin:4px 0}
+.check{color:var(--muted)}
+.check.on{color:var(--ok)}
+code{background:var(--accent-soft);border:1px solid var(--line);border-radius:6px;
+  padding:1px 5px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:13px 15px;
+  overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{background:none;border:0;padding:0;color:inherit}
+a{color:var(--accent)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+blockquote{margin:10px 0;padding:4px 16px;border-left:3px solid var(--line);color:var(--muted)}
+.tw{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:var(--accent-soft)}
+footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center}
+@media (max-width:880px){ .layout{grid-template-columns:1fr} .toc{position:static;order:-1} }
+@media print{ body{background:#fff} .toc{display:none} .layout{grid-template-columns:1fr} .task{break-inside:avoid;box-shadow:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="card">
+    <h1>KingdomOfIsrion — сайт прогресса разработки</h1>
+    <div class="sub">D:\GitHub\KingdomOfIsrion\.work-report\REPORT.md</div>
+    <div class="chips"><span class="chip"><b>Область:</b> KingdomOfIsrion</span><span class="chip"><b>Статус:</b> wip</span><span class="chip"><b>Обновлено:</b> 2026-12-13 15:24</span><span class="chip"><b>Этапы:</b> 3/4</span></div>
+  </header>
+  <div class="layout">
+    <main>
+      <section class="state" id="sec-state"><h2 id="текущее-состояние">Текущее состояние</h2><p><strong>Где остановились:</strong> Сайт прогресса <code>D:\GitHub\KingdomOfIsrion\index.html</code> обновлён и запушен в <code>origin/main</code> (коммит <code>83bcfd6</code>): добавлены обзор мира/лора (AnyType + DTF), инфографика 22 состояний, счётчик потребностей <code>7 / 12</code>, интерактивная монохромная карта герцогства Шемдофери и поэтапная дорожная карта <code>Milestone 1 → 4</code>.</p><p><strong>Что проверено:</strong> Подключение к локальному AnyType v2 API (<code>127.0.0.1:31009/v2/spaces/iv5jb4</code>) по scoped-ключу, чтение статьи DTF, <code>git push origin main</code> (<code>83bcfd6</code>). Локальный <code>.github/workflows/pages.yml</code> по-прежнему требует пуша через GitHub Desktop из-за отсутствия scope <code>workflow</code> у текущего OAuth-токена.</p><p><strong>Следующий шаг:</strong> Запушить <code>.github/workflows/pages.yml</code> через GitHub Desktop (или включить Pages с ветки <code>main</code> в настройках репозитория) и проверить живой сайт на <code>https://mmitekk.github.io/KingdomOfIsrion/</code>.</p><p><strong>Не повторять:</strong> Не пытаться пушить <code>.github/workflows/pages.yml</code> через текущий CLI OAuth-токен (GitHub отклоняет без <code>workflow</code> scope); не обращаться к <code>/v1</code> эндпоинтам AnyType со scoped-ключом (использовать <code>/v2</code>).</p></section>
+      <section class="card" id="sec-stages"><h2 id="этапы">Этапы</h2><div class="tw"><table><thead><tr><th>Этап</th><th>Статус</th><th>Итог</th></tr></thead><tbody><tr><td>Изучение AnyType и DTF</td><td>✅ сделано</td><td>выгружена структура Kingdom of Isrion: Efdora и статьи DTF</td></tr><tr><td>Разработка сайта и инфографики</td><td>✅ сделано</td><td>создан и расширен index.html в стиле MmitekkUE5</td></tr><tr><td>Публикация в GitHub</td><td>✅ сделано</td><td>index.html и README.md запушены в main (83bcfd6)</td></tr><tr><td>Настройка GitHub Pages</td><td>🔄 в работе</td><td>pages.yml подготовлен локально, ожидает пуша через GitHub Desktop</td></tr></tbody></table></div></section>
+      <section class="card" id="sec-howto"><h2 id="как-продолжить">Как продолжить</h2><p><strong>Окружение:</strong> Статический HTML/CSS/JS без сборщика (<code>index.html</code>), AnyType Desktop v2 API (<code>http://127.0.0.1:31009/v2/spaces/iv5jb4</code>, заголовок <code>Anytype-Version: 2025-11-08</code>), Git CLI.</p><p><strong>Команды:</strong> <code>git -C "D:\GitHub\KingdomOfIsrion" status</code> — статус; <code>git -C "D:\GitHub\KingdomOfIsrion" push origin main</code> — публикация.</p><p><strong>Точки входа:</strong> <code>D:\GitHub\KingdomOfIsrion\index.html</code>, <code>D:\GitHub\KingdomOfIsrion\.github\workflows\pages.yml</code>.</p></section>
+      <section class="task" id="task-1"><div class="task-h"><span class="task-n">1</span><h2>Обновление сайта данными из AnyType/DTF, картой и Roadmap — 2026-12-13</h2></div><div class="task-b"><p><strong>Агент:</strong> Gemini 4 Hydrogen (Medium)</p><h3 id="запрос-пользователя">Запрос пользователя</h3><blockquote><ol class="lst"><li>@[Quote] а давай расширим данный текст и сделаем понятную и аккуратную страницу на нашем сайте чтобы пользователь мог видеть краткую информацию. Есть еще страница https://dtf.ru/indie/1722489-immersive-sim-s-elementami-rpg-ya-soshel-s-uma-da-pofig - я там много писал по проекту и что хотел. Используй его для формирования контента, идей, дорожной карты и т.п.</li><li>Добавь интерактивную монохромную схему карты (Витенген, Ульм, Стиос, берег, горы, лес, река).</li><li>Добавь инфографику 22 состояний (4 колонки) и обновить счётчик потребностей (7 / 12).</li><li>Разверни раздел 04 · Roadmap в полноценную поэтапную дорожную карту (Milestone 1 → 4) с модальными карточками и прогресс-барами, и запушить обновление в GitHub. По завершению задачи и работы примени скилл C:\Users\mitis\.agents\skills\work-report</li></ol></blockquote><h3 id="что-сделано">Что сделано</h3><ul class="lst"><li>Выгружены материалы по <code>Kingdom of Isrion: Efdora</code> из AnyType (<code>/v2/spaces/iv5jb4</code>) и статья с DTF (<code>1722489</code>).</li><li>В <code>D:\GitHub\KingdomOfIsrion\index.html</code> добавлен раздел <code>01 · Концепция и устройство мира</code> (жанр, слияние миров, референсы, Витенген, семья Люциана, стек UE 5.9).</li><li>В <code>02 · Инфографика готовности</code> обновлён счётчик потребностей AI (<code>7 / 12</code>, 58%) и добавлена 4-колоночная матрица 22 состояний (<code>Физика · 7</code>, <code>Психология · 5</code>, <code>Социум · 5</code>, <code>Среда · 5</code>).</li><li>Добавлен раздел <code>03 · Интерактивная схема карты: Герцогство Шемдофери</code> с SVG-схемой и живым инспектором узлов (<code>Витенген</code>, <code>Горы</code>, <code>Берег и океан</code>, <code>Шемдофер</code>, <code>Западный лес</code>, <code>Река и мост</code>, <code>Ульм</code>, <code>Стиос</code>).</li><li>Раздел <code>06 · Дорожная карта</code> развёрнут в 4 этапа (<code>Milestone 1 → 4</code>) с прогресс-барами готовности (<code>65% / 20% / 15% / 5%</code>) и модальными окнами.</li><li>Изменения закоммичены и запушены в <code>origin/main</code> (<code>83bcfd6</code>).</li></ul><h3 id="изменённые-файлы">Изменённые файлы</h3><ul class="lst"><li><code>D:\GitHub\KingdomOfIsrion\index.html</code> — полное обновление структуры, инфографики, карты, Roadmap и двуязычного словаря <code>RU / EN</code>.</li><li><code>D:\GitHub\KingdomOfIsrion\.work-report\REPORT.md</code> и <code>REPORT.html</code> — создан общий отчёт по проекту.</li></ul><h3 id="как-проверить">Как проверить</h3><ul class="lst"><li>Открыть <code>D:\GitHub\KingdomOfIsrion\index.html</code> в браузере (проверить переключение <code>RU / EN</code>, смену темы, клики по узлам карты и модальные окна <code>Milestone 1–4</code>).</li><li><code>git -C "D:\GitHub\KingdomOfIsrion" log -1</code> — последний коммит <code>83bcfd6</code> в <code>origin/main</code>.</li></ul><h3 id="решения-и-допущения">Решения и допущения</h3><ul class="lst"><li>Проценты готовности этапов <code>Milestone 1–4</code> (<code>65% / 20% / 15% / 5%</code>) заданы как ориентировочные по текущему состоянию систем из AnyType и DTF.</li><li>Отчёт заведён в <code>D:\GitHub\KingdomOfIsrion\.work-report/</code>, отдельно от родительского <code>D:\GitHub\.work-report/</code>.</li></ul><h3 id="открытые-вопросы-и-риски">Открытые вопросы и риски</h3><ul class="lst"><li>Файл <code>.github/workflows/pages.yml</code> остаётся незапушенным в <code>D:\GitHub\KingdomOfIsrion</code> из-за ограничения прав <code>workflow</code> у CLI OAuth-токена; для автоматического деплоя через GitHub Actions его нужно запушить через GitHub Desktop.</li></ul><h3 id="ответ-пользователю">Ответ пользователю</h3><blockquote><p>Сайт <code>KingdomOfIsrion</code> обновлён на базе записей AnyType и статьи на DTF, закоммичен (<code>83bcfd6</code>) и запушен в <code>origin/main</code>. Добавлены обзор мира и концепции, матрица 22 состояний и прогресс потребностей <code>7 / 12</code>, интерактивная монохромная карта Шемдофери, поэтапная дорожная карта <code>Milestone 1 → 4</code>, а также оформлен отчёт в <code>.work-report/REPORT.md</code> и <code>.work-report/REPORT.html</code>.</p></blockquote></div></section>
+    </main>
+    <nav class="toc"><div class="toc-t">Содержание</div><ol><li class="toc-sec"><a href="#sec-state">Текущее состояние</a></li><li class="toc-sec"><a href="#sec-stages">Этапы</a></li><li class="toc-sec"><a href="#sec-howto">Как продолжить</a></li><li><a href="#task-1">Задача 1 — Обновление сайта данными из AnyType/DTF, картой и Roadmap — 2026-12-13</a></li></ol></nav>
+  </div>
+  <footer>Сгенерировано из D:\GitHub\KingdomOfIsrion\.work-report\REPORT.md · 2026-12-13 15:24</footer>
+</div>
+</body>
+</html>

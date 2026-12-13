@@ -1,7 +1,7 @@
 <!-- work-report
 scope: KingdomOfIsrion
 root: D:\GitHub\KingdomOfIsrion
-updated: 2026-12-13T11:47:35.047Z
+updated: 2026-12-13T12:38:53.996Z
 status: wip
 -->
 
@@ -15,14 +15,14 @@ status: wip
 
 # KingdomOfIsrion — сайт прогресса разработки
 
-_Обновлено: 2026-12-13 16:47 · Статус: wip · Область: KingdomOfIsrion_
+_Обновлено: 2026-12-13 17:38 · Статус: wip · Область: KingdomOfIsrion_
 
 <!-- state -->
 ## Текущее состояние
 
-**Где остановились:** Внесены все 12 правок по запросу пользователя в `D:\GitHub\KingdomOfIsrion\index.html`: убраны устаревшие референсы (`Kingdom Come`, `The Witcher`) и `MetaHuman`, потребности AI обновлены на 100%, профессии сверены с `e_Profession.uasset` (`7 / 30`), боёвка отмечена как базовая в доработке, добавлена замена способностей на `StateTree + DataAsset`, плагины LipSync/глаза и замены `Procedural Vegetation Editor`, сабсистемы диалогов и пула квестов AI, переработана SVG-схема влияния 22 состояний на 4 столпа геймплея, а карта расширена по документу `Карта игрового мира` из AnyType.
+**Где остановились:** В `D:\GitHub\KingdomOfIsrion\index.html` добавлены схематический блок `DevCuts` (`https://mmitekk.github.io/DevCuts/`) с мини-выкладкой девлог-скриншотов и блок «Контент под 22 состояния · В разработке» с плавающими элементами (`Диалоги`, `Квесты`, `События`, `Встречи`, `Сюжетные повороты`).
 
-**Что проверено:** AnyType `Карта игрового мира` (`bafyreidnfpuvuozvxlxkpejzheksmbhqpu3bi5ypgfogremibwuslahwmi`), `C:\UE\KingdomOfIsrion\Content\AI\Components\Profession\e_Profession.uasset` (30 профессий), поиск по `index.html` на отсутствие `MetaHuman` / `Kingdom Come` / `The Witcher`, `git push origin main`.
+**Что проверено:** Правки в `index.html` (RU + EN), коммит и `git push origin main`, обновление `.work-report/REPORT.md` и `REPORT.html`.
 
 **Следующий шаг:** Запушить `.github/workflows/pages.yml` через GitHub Desktop и проверить сайт на `https://mmitekk.github.io/KingdomOfIsrion/`.
 
@@ -117,3 +117,27 @@ _Обновлено: 2026-12-13 16:47 · Статус: wip · Область: Ki
 
 ### Ответ пользователю
 > Внёс все 12 правок в `index.html`, обновил `.work-report` и запушил в `origin/main`.
+
+<!-- task:3 -->
+## Задача 3 — Блок DevCuts и плавающий блок «Контент в разработке» — 2026-12-13
+
+**Агент:** Gemini 4 Hydrogen (Medium)
+
+### Запрос пользователя
+> 1) Вставить ссылку https://mmitekk.github.io/DevCuts/ и схематически отобразить выкладку девлог-скриншотов.
+> 2) Дополнить SVG-схему 22 состояний фактом, что это механики, а контента под них пока нет — добавить снизу блок «В разработке» с плавающими элементами: Диалоги, Квесты, События, Встречи, Сюжетные повороты.
+
+### Что сделано
+- В раздел `01 · Концепция и устройство мира` добавлена ссылка на `https://mmitekk.github.io/DevCuts/` и карточка-схема с 6 мини-фреймами девлог-скриншотов.
+- Под SVG-схемой 22 состояний добавлен блок `Контент под 22 состояния · В разработке` с пояснением (механики готовы, нарративный контент пишется) и 5 плавающими чипсами (`Диалоги`, `Квесты`, `События`, `Встречи`, `Сюжетные повороты`) на `RU / EN`.
+- Обновлён `.work-report` и отправлен в `origin/main`.
+
+### Изменённые файлы
+- `D:\GitHub\KingdomOfIsrion\index.html`
+- `D:\GitHub\KingdomOfIsrion\.work-report\REPORT.md`, `REPORT.html`
+
+### Как проверить
+- Открыть `D:\GitHub\KingdomOfIsrion\index.html` и проверить карточку `DevCuts` и анимацию плавающих элементов под SVG-схемой 22 состояний.
+
+### Ответ пользователю
+> Добавил карточку-схему `DevCuts` со ссылкой на `https://mmitekk.github.io/DevCuts/` и блок «В разработке» с плавающими элементами под схемой 22 состояний, обновил `.work-report` и запушил в `origin/main`.

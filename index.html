@@ -1008,6 +1008,173 @@
     .reveal.on { opacity: 1; transform: none; }
     .hidden-by-filter { display: none !important; }
 
+    /* ---------- DevCuts schematic preview ---------- */
+    .devcuts-card {
+      margin-top: 1.25rem;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 1.45rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 1.05fr);
+      gap: 1.5rem;
+      align-items: center;
+      text-decoration: none;
+      transition: border-color .25s ease, background .25s ease;
+    }
+    .devcuts-card:hover { border-color: var(--fg); }
+    .devcuts-info { display: flex; flex-direction: column; gap: .7rem; }
+    .devcuts-info h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    .devcuts-info p { font-size: .85rem; color: var(--muted); }
+    .devcuts-cta {
+      margin-top: .3rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .74rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--fg);
+    }
+    .devcuts-wire {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: .75rem;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+    .dc-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: .45rem;
+      font-size: .64rem;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .dc-dots { display: flex; gap: .28rem; }
+    .dc-dots i {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      border: 1px solid var(--muted);
+      display: block;
+    }
+    .dc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .5rem;
+    }
+    .dc-shot {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: .4rem;
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+      transition: border-color .22s ease, transform .22s ease;
+    }
+    .devcuts-card:hover .dc-shot { border-color: var(--muted); }
+    .dc-thumb {
+      aspect-ratio: 16 / 10;
+      border: 1px dashed var(--line);
+      display: grid;
+      place-items: center;
+      font-size: .58rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+    }
+    .dc-line {
+      height: 4px;
+      background: var(--line);
+      width: 82%;
+    }
+    .dc-line.short { width: 52%; opacity: .65; }
+
+    /* ---------- Content in development (floating chips) ---------- */
+    .content-dev-box {
+      margin-top: 1.25rem;
+      border: 1px dashed var(--line);
+      background: var(--surface);
+      padding: 1.25rem 1.35rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: center;
+    }
+    .content-dev-text { display: flex; flex-direction: column; gap: .5rem; }
+    .content-dev-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .65rem;
+    }
+    .content-dev-head h4 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+    .badge-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .64rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      padding: .22rem .55rem;
+      border: 1px solid var(--fg);
+      color: var(--fg);
+    }
+    .badge-pulse i {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--fg);
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+    .content-dev-text p {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .float-stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      justify-content: flex-end;
+      align-items: center;
+      padding-block: .35rem;
+    }
+    .float-chip {
+      font-size: .74rem;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      padding: .48rem .9rem;
+      border: 1px dashed var(--muted);
+      background: var(--bg);
+      color: var(--fg);
+      animation: floatChip 4.2s ease-in-out infinite;
+      animation-delay: var(--fd, 0s);
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .float-chip:hover {
+      background: var(--fg);
+      color: var(--bg);
+      border-style: solid;
+      border-color: var(--fg);
+    }
+    @keyframes floatChip {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @media (max-width: 860px) {
+      .devcuts-card, .content-dev-box { grid-template-columns: 1fr; }
+      .float-stage { justify-content: flex-start; }
+    }
+
     /* ---------- responsive ---------- */
     @media (max-width: 960px) {
       .states-flow-wrap { grid-template-columns: 1fr; }
@@ -1121,9 +1288,34 @@
             <div class="about-links">
               <a class="inline-link mono" href="https://dtf.ru/indie/1722489-immersive-sim-s-elementami-rpg-ya-soshel-s-uma-da-pofig" target="_blank" rel="noopener" data-i18n="ab.dtf">Статья на DTF ↗</a>
               <a class="inline-link mono" href="https://boosty.to/mmitekk" target="_blank" rel="noopener">Boosty ↗</a>
+              <a class="inline-link mono" href="https://mmitekk.github.io/DevCuts/" target="_blank" rel="noopener">DevCuts ↗</a>
             </div>
           </div>
         </div>
+
+        <!-- DevCuts Schematic Card -->
+        <a class="devcuts-card reveal" style="--d:.22s" href="https://mmitekk.github.io/DevCuts/" target="_blank" rel="noopener">
+          <div class="devcuts-info">
+            <span class="about-kicker mono" data-i18n="dc.kicker">ВИЗУАЛЬНЫЙ ДЕВЛОГ · СКРИНШОТЫ</span>
+            <h3 data-i18n="dc.title">DevCuts — лента скриншотов разработки</h3>
+            <p data-i18n="dc.desc">Отдельная галерея со скриншотами, кадрами из движка и визуальными заметками по ходу разработки KingdomOfIsrion.</p>
+            <span class="devcuts-cta mono" data-i18n="dc.cta">Открыть mmitekk.github.io/DevCuts ↗</span>
+          </div>
+          <div class="devcuts-wire" aria-hidden="true">
+            <div class="dc-bar mono">
+              <span class="dc-dots"><i></i><i></i><i></i></span>
+              <span>DEVCUTS · SCREENSHOTS</span>
+            </div>
+            <div class="dc-grid">
+              <div class="dc-shot"><div class="dc-thumb">SHOT 01</div><div class="dc-line"></div><div class="dc-line short"></div></div>
+              <div class="dc-shot"><div class="dc-thumb">SHOT 02</div><div class="dc-line"></div><div class="dc-line short"></div></div>
+              <div class="dc-shot"><div class="dc-thumb">SHOT 03</div><div class="dc-line"></div><div class="dc-line short"></div></div>
+              <div class="dc-shot"><div class="dc-thumb">SHOT 04</div><div class="dc-line"></div><div class="dc-line short"></div></div>
+              <div class="dc-shot"><div class="dc-thumb">SHOT 05</div><div class="dc-line"></div><div class="dc-line short"></div></div>
+              <div class="dc-shot"><div class="dc-thumb">SHOT 06</div><div class="dc-line"></div><div class="dc-line short"></div></div>
+            </div>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -1331,6 +1523,24 @@
                 <li>Болезнь / недомогание</li>
                 <li>Гигиена / грязь и сажа</li>
               </ul>
+            </div>
+          </div>
+
+          <!-- Content Under States: In Development -->
+          <div class="content-dev-box">
+            <div class="content-dev-text">
+              <div class="content-dev-head">
+                <h4 data-i18n="cdev.title">Контент под 22 состояния</h4>
+                <span class="badge-pulse mono"><i></i> <span data-i18n="cdev.badge">В разработке</span></span>
+              </div>
+              <p data-i18n="cdev.desc">Вся схема выше — это готовые механики и правила влияния (погода, самочувствие, эмоции, среда). Нарративный контент под них ещё предстоит написать: активировать новые ветки диалогов, дописать реплики, квесты и события.</p>
+            </div>
+            <div class="float-stage">
+              <span class="float-chip mono" style="--fd:0s" data-i18n="cdev.f1">Диалоги</span>
+              <span class="float-chip mono" style="--fd:.6s" data-i18n="cdev.f2">Квесты</span>
+              <span class="float-chip mono" style="--fd:1.2s" data-i18n="cdev.f3">События</span>
+              <span class="float-chip mono" style="--fd:1.8s" data-i18n="cdev.f4">Встречи</span>
+              <span class="float-chip mono" style="--fd:2.4s" data-i18n="cdev.f5">Сюжетные повороты</span>
             </div>
           </div>
         </div>
@@ -2296,6 +2506,10 @@
         'ab.4.t': 'Оптимизация и пайплайн',
         'ab.4.p': '<b>Nanite, Lumen, World Partition</b>, бесшовные переходы и подземелья. Blueprint переведён на <b>Interfaces и Soft References</b>, настроен стриминг AI на дистанции <b>3000 ед.</b> (+15–20 FPS). Готовится эмоциональная озвучка/TTS, базовый липсинг, анимация глаз и чек-лист анимаций.',
         'ab.dtf': 'Статья на DTF ↗',
+        'dc.kicker': 'ВИЗУАЛЬНЫЙ ДЕВЛОГ · СКРИНШОТЫ',
+        'dc.title': 'DevCuts — лента скриншотов разработки',
+        'dc.desc': 'Отдельная галерея со скриншотами, кадрами из движка и визуальными заметками по ходу разработки KingdomOfIsrion.',
+        'dc.cta': 'Открыть mmitekk.github.io/DevCuts ↗',
         'sec.overview': '02 · Инфографика готовности',
         'sec.overview.tag': '22 состояния · 7 / 30 профессий',
         'chart.donut.title': 'Баланс разработки',
@@ -2315,6 +2529,14 @@
         'bar.prof.name': 'Профессии NPC (e_Profession)',
         'bar.prof.meta': '7 / 30 из Enum проекта · 23%',
         'states.title': 'SVG-схема влияния 22 состояний персонажа и среды на геймплей',
+        'cdev.title': 'Контент под 22 состояния',
+        'cdev.badge': 'В разработке',
+        'cdev.desc': 'Вся схема выше — это готовые механики и правила влияния (погода, самочувствие, эмоции, среда). Нарративный контент под них ещё предстоит написать: активировать новые ветки диалогов, дописать реплики, квесты и события.',
+        'cdev.f1': 'Диалоги',
+        'cdev.f2': 'Квесты',
+        'cdev.f3': 'События',
+        'cdev.f4': 'Встречи',
+        'cdev.f5': 'Сюжетные повороты',
         'st.phys.t': '01 · Физика (7)',
         'st.phys.s': 'Голод, боль, усталость, холод',
         'st.psy.t': '02 · Психология (5)',
@@ -2491,6 +2713,10 @@
         'ab.4.t': 'Optimization & Pipeline',
         'ab.4.p': '<b>Nanite, Lumen, World Partition</b>, seamless world & dungeon transitions. Blueprints refactored to <b>Interfaces & Soft References</b>, with AI distance streaming at <b>3000 units</b> (+15–20 FPS). Emotional TTS/voiceover, basic lip-sync, eye blinking & animation checklist underway.',
         'ab.dtf': 'DTF Devlog ↗',
+        'dc.kicker': 'VISUAL DEVLOG · SCREENSHOTS',
+        'dc.title': 'DevCuts — Development Screenshot Feed',
+        'dc.desc': 'Dedicated gallery with engine screenshots, work-in-progress frames, and visual devlog notes for KingdomOfIsrion.',
+        'dc.cta': 'Open mmitekk.github.io/DevCuts ↗',
         'sec.overview': '02 · Readiness Infographics',
         'sec.overview.tag': '22 states · 7 / 30 professions',
         'chart.donut.title': 'Development Split',
@@ -2510,6 +2736,14 @@
         'bar.prof.name': 'NPC Professions (e_Profession)',
         'bar.prof.meta': '7 / 30 from project Enum · 23%',
         'states.title': 'SVG Flow: How 22 Character & Environment States Drive Gameplay',
+        'cdev.title': 'Content for 22 States',
+        'cdev.badge': 'In Development',
+        'cdev.desc': 'The diagram above covers the mechanics and gameplay rules (weather, well-being, emotions, environment). Narrative content still needs to be written: activating new dialogue branches, writing lines, quests, and emergent events.',
+        'cdev.f1': 'Dialogues',
+        'cdev.f2': 'Quests',
+        'cdev.f3': 'Events',
+        'cdev.f4': 'Encounters',
+        'cdev.f5': 'Plot Twists',
         'st.phys.t': '01 · Physical (7)',
         'st.phys.s': 'Hunger, pain, fatigue, cold',
         'st.psy.t': '02 · Psychological (5)',

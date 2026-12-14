@@ -1175,6 +1175,47 @@
       .float-stage { justify-content: flex-start; }
     }
 
+    /* ---------- Quest Scale Infographic (AnyType Characters) ---------- */
+    .quest-scale-card { margin-top: 1.5rem; }
+    .qscale-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .qscale-box {
+      border: 1px solid var(--line);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      transition: border-color .2s ease;
+    }
+    .qscale-box:hover { border-color: var(--fg); }
+    .qscale-val {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: 1.55rem;
+      line-height: 1.15;
+    }
+    .qscale-lbl {
+      font-size: .78rem;
+      color: var(--fg);
+      font-weight: 600;
+    }
+    .qscale-sub {
+      font-size: .74rem;
+      color: var(--muted);
+    }
+    .qscale-bar-wrap {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+    @media (max-width: 860px) {
+      .qscale-grid { grid-template-columns: 1fr; }
+    }
+
     /* ---------- responsive ---------- */
     @media (max-width: 960px) {
       .states-flow-wrap { grid-template-columns: 1fr; }
@@ -1337,27 +1378,27 @@
             <div class="donut-wrap">
               <svg class="donut-svg" viewBox="0 0 120 120" aria-label="Progress breakdown">
                 <circle class="donut-track" cx="60" cy="60" r="46"></circle>
-                <circle class="donut-seg" id="seg-manual" cx="60" cy="60" r="46" stroke="var(--fg)" stroke-dasharray="289.03" stroke-dashoffset="289.03" data-len="178.0" data-offset="0"></circle>
-                <circle class="donut-seg" id="seg-ai" cx="60" cy="60" r="46" stroke="var(--bar-ai)" stroke-dasharray="289.03" stroke-dashoffset="289.03" data-len="52.0" data-offset="-178.0"></circle>
-                <circle class="donut-seg" id="seg-plan" cx="60" cy="60" r="46" stroke="var(--bar-plan)" stroke-dasharray="289.03" stroke-dashoffset="289.03" data-len="59.03" data-offset="-230.0"></circle>
+                <circle class="donut-seg" id="seg-manual" cx="60" cy="60" r="46" stroke="var(--fg)" stroke-dasharray="289.03" stroke-dashoffset="289.03" data-len="43.4" data-offset="0"></circle>
+                <circle class="donut-seg" id="seg-ai" cx="60" cy="60" r="46" stroke="var(--bar-ai)" stroke-dasharray="289.03" stroke-dashoffset="289.03" data-len="20.2" data-offset="-43.4"></circle>
+                <circle class="donut-seg" id="seg-plan" cx="60" cy="60" r="46" stroke="var(--bar-plan)" stroke-dasharray="289.03" stroke-dashoffset="289.03" data-len="225.43" data-offset="-63.6"></circle>
               </svg>
               <div class="donut-center">
-                <div class="donut-pct"><span class="count-up" data-target="80">0</span>%</div>
-                <div class="donut-lbl" data-i18n="chart.donut.lbl">база готова</div>
+                <div class="donut-pct">~<span class="count-up" data-target="22">0</span>%</div>
+                <div class="donut-lbl" data-i18n="chart.donut.lbl">игры готово</div>
               </div>
             </div>
             <div class="legend">
               <div class="legend-item">
-                <span class="legend-left"><i class="swatch manual"></i> <span data-i18n="legend.manual">Сделано сам (ядро)</span></span>
-                <b class="mono">62%</b>
+                <span class="legend-left"><i class="swatch manual"></i> <span data-i18n="legend.manual">Сделано сам (механики)</span></span>
+                <b class="mono">~15%</b>
               </div>
               <div class="legend-item">
-                <span class="legend-left"><i class="swatch ai"></i> <span data-i18n="legend.ai">Через нейросеть (5+2)</span></span>
-                <b class="mono">18%</b>
+                <span class="legend-left"><i class="swatch ai"></i> <span data-i18n="legend.ai">Через нейросеть (плагины)</span></span>
+                <b class="mono">~7%</b>
               </div>
               <div class="legend-item">
-                <span class="legend-left"><i class="swatch plan"></i> <span data-i18n="legend.plan">Доработка и планы</span></span>
-                <b class="mono">20%</b>
+                <span class="legend-left"><i class="swatch plan"></i> <span data-i18n="legend.plan">Сюжет, квесты, события, мир</span></span>
+                <b class="mono">~78%</b>
               </div>
             </div>
           </div>
@@ -1422,6 +1463,40 @@
                   <div class="bar-fill planned" data-width="77%"></div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quest Scale Infographic (AnyType Characters) -->
+        <div class="card quest-scale-card reveal" style="--d:.1s">
+          <div class="card-title mono">
+            <span data-i18n="qs.title">Объём квестов и событий (по ~35 персонажам в AnyType)</span>
+            <span>0% CONTENT · PLANNED</span>
+          </div>
+          <div class="qscale-grid">
+            <div class="qscale-box">
+              <span class="qscale-val">~35</span>
+              <span class="qscale-lbl" data-i18n="qs.b1.l">Персонажей в AnyType</span>
+              <span class="qscale-sub" data-i18n="qs.b1.s">~25 именных NPC + 10 лидеров фракций (при ~50 жителях Витенгена)</span>
+            </div>
+            <div class="qscale-box">
+              <span class="qscale-val">35 – 105</span>
+              <span class="qscale-lbl" data-i18n="qs.b2.l">Личных квестов AI (1–3 на NPC)</span>
+              <span class="qscale-sub" data-i18n="qs.b2.s">Автономные задания, которые каждый персонаж выполняет сам</span>
+            </div>
+            <div class="qscale-box">
+              <span class="qscale-val">35 – 175</span>
+              <span class="qscale-lbl" data-i18n="qs.b3.l">Квестов для игрока (1–5 на NPC)</span>
+              <span class="qscale-sub" data-i18n="qs.b3.s">Задания и истории, которые может взять Люциан</span>
+            </div>
+          </div>
+          <div class="qscale-bar-wrap">
+            <div class="bar-head">
+              <span class="bar-name" data-i18n="qs.total.n">Суммарный объём квестов на текущих персонажей: 70 – 280</span>
+              <span class="bar-meta mono" data-i18n="qs.total.m">Сюжет и квесты не написаны · 0%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill planned" data-width="100%"></div>
             </div>
           </div>
         </div>
@@ -2512,11 +2587,20 @@
         'dc.cta': 'Открыть mmitekk.github.io/DevCuts ↗',
         'sec.overview': '02 · Инфографика готовности',
         'sec.overview.tag': '22 состояния · 7 / 30 профессий',
-        'chart.donut.title': 'Баланс разработки',
-        'chart.donut.lbl': 'база готова',
-        'legend.manual': 'Сделано сам (ядро)',
-        'legend.ai': 'Через нейросеть (5+2)',
-        'legend.plan': 'Доработка и планы',
+        'chart.donut.title': 'Общая готовность игры',
+        'chart.donut.lbl': 'игры готово',
+        'legend.manual': 'Сделано сам (механики)',
+        'legend.ai': 'Через нейросеть (плагины)',
+        'legend.plan': 'Сюжет, квесты, события, мир',
+        'qs.title': 'Объём квестов и событий (по ~35 персонажам в AnyType)',
+        'qs.b1.l': 'Персонажей в AnyType',
+        'qs.b1.s': '~25 именных NPC + 10 лидеров фракций (при ~50 жителях Витенгена)',
+        'qs.b2.l': 'Личных квестов AI (1–3 на NPC)',
+        'qs.b2.s': 'Автономные задания, которые каждый персонаж выполняет сам',
+        'qs.b3.l': 'Квестов для игрока (1–5 на NPC)',
+        'qs.b3.s': 'Задания и истории, которые может взять Люциан',
+        'qs.total.n': 'Суммарный объём квестов на текущих персонажей: 70 – 280',
+        'qs.total.m': 'Сюжет и квесты не написаны · 0%',
         'chart.bars.title': 'Прогресс по направлениям',
         'bar.needs.name': 'Потребности AI Character',
         'bar.needs.meta': 'Все реализованы · 100%',
@@ -2719,11 +2803,20 @@
         'dc.cta': 'Open mmitekk.github.io/DevCuts ↗',
         'sec.overview': '02 · Readiness Infographics',
         'sec.overview.tag': '22 states · 7 / 30 professions',
-        'chart.donut.title': 'Development Split',
-        'chart.donut.lbl': 'core ready',
-        'legend.manual': 'Built manually (core)',
-        'legend.ai': 'AI-assisted (5+2)',
-        'legend.plan': 'Rework & planned',
+        'chart.donut.title': 'Overall Game Readiness',
+        'chart.donut.lbl': 'game ready',
+        'legend.manual': 'Built manually (mechanics)',
+        'legend.ai': 'AI-assisted (plugins)',
+        'legend.plan': 'Story, quests, events, world',
+        'qs.title': 'Quest & Event Volume (based on ~35 characters in AnyType)',
+        'qs.b1.l': 'Characters in AnyType',
+        'qs.b1.s': '~25 named NPCs + 10 faction leaders (out of ~50 Vitengen residents)',
+        'qs.b2.l': 'Personal AI Quests (1–3 per NPC)',
+        'qs.b2.s': 'Autonomous quests each character pursues on their own',
+        'qs.b3.l': 'Player Quests (1–5 per NPC)',
+        'qs.b3.s': 'Quests and stories Lucian can take on',
+        'qs.total.n': 'Total quest scope for current characters: 70 – 280',
+        'qs.total.m': 'Story & quests not written yet · 0%',
         'chart.bars.title': 'Progress by Domain',
         'bar.needs.name': 'AI Character Needs',
         'bar.needs.meta': 'All implemented · 100%',
